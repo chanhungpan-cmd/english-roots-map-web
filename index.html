@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RootAtlas — Visual English Roots &amp; Prefixes Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧭</span>
+        <div>
+          <div class="brand-title">RootAtlas</div>
+          <div class="brand-sub" id="brandSub">17 Visual Maps · 155 Roots &amp; Prefixes · 1,508 Examples</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Study modes">
+        <button class="mode-tab active" data-mode="maps" role="tab" aria-selected="true">🗺️ Visual Maps</button>
+        <button class="mode-tab" data-mode="directory" role="tab" aria-selected="false">🧩 All Roots</button>
+        <button class="mode-tab" data-mode="flashcards" role="tab" aria-selected="false">🃏 Flashcards</button>
+        <button class="mode-tab" data-mode="quiz" role="tab" aria-selected="false">🎯 Quiz</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="accent-toggle" role="group" aria-label="Speech accent">
+          <button class="accent-btn active" data-accent="en-US" title="American English">US</button>
+          <button class="accent-btn" data-accent="en-GB" title="British English">UK</button>
+        </div>
+        <div class="progress-pill" title="Mastered Roots &amp; Prefixes">
+          <span class="progress-dot"></span>
+          <span id="masteredCount">0</span> / <span id="totalCount">155</span> Mastered
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="heroSection">
+    <div class="hero-content">
+      <div class="hero-badge" id="heroBadge">🗺️ 17 Visual Maps · 172 Illustrated Cards · Full IPA &amp; 繁體中文</div>
+      <h1>See the Illustration.<br />Unlock Every <em>English Root</em>.</h1>
+      <p class="hero-desc">
+        Explore all <strong>17 visual English Roots &amp; Prefixes posters</strong> interactively. Click any illustrated card to hear pronunciations, inspect phonetic <strong>IPA</strong>, learn <strong>Traditional Chinese</strong> meanings, and master real-world bilingual sentences.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="heroDirectoryBtn">🧩 Browse All Roots</button>
+        <button class="btn btn-secondary" id="heroFlashBtn">🃏 Study Flashcards</button>
+        <button class="btn btn-secondary" id="heroQuizBtn">🎯 Take Root Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- MODE 1: VISUAL MAPS -->
+    <section id="view-maps" class="view active">
+      <div class="map-selector-bar">
+        <div class="map-strip-header">
+          <div>
+            <h2 class="section-heading" id="activeMapTitle">Map 01 · Essential Roots I</h2>
+            <p class="section-sub" id="activeMapSub">10 Essential English Roots (Part 1) · Click any card on the poster below</p>
+          </div>
+          <div class="map-nav-arrows">
+            <button class="btn btn-outline btn-sm" id="prevMapBtn">← Prev Map</button>
+            <span class="map-counter" id="mapCounter">1 / 17</span>
+            <button class="btn btn-outline btn-sm" id="nextMapBtn">Next Map →</button>
+          </div>
+        </div>
+        <div class="map-pills" id="mapPills" role="listbox" aria-label="Select Poster Map"></div>
+      </div>
+
+      <div class="poster-stage">
+        <div class="poster-frame" id="posterFrame">
+          <img id="posterImg" src="" alt="English Roots Visual Map" class="poster-img" />
+          <div class="poster-overlays" id="posterOverlays"></div>
+        </div>
+        <div class="poster-hint">
+          <span>💡 Hover any card for quick IPA &amp; 中文 · Click to open full examples &amp; audio</span>
+          <span id="mapMasteredBadge" class="map-mastered-badge">0 / 10 Mastered</span>
+        </div>
+      </div>
+
+      <div class="breakdown-header">
+        <h3>Cards in This Map</h3>
+        <span class="breakdown-sub">Every root &amp; example word includes IPA &amp; Traditional Chinese</span>
+      </div>
+      <div class="map-cards-grid" id="mapCardsGrid"></div>
+    </section>
+
+    <!-- MODE 2: ALL ROOTS DIRECTORY -->
+    <section id="view-directory" class="view">
+      <div class="controls-bar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search root, IPA, 中文解釋, or any example word (e.g. spect, /pɔːrt/, 檢查, inspect)..." />
+          <button class="clear-search hidden" id="clearSearchBtn" title="Clear search">✕</button>
+        </div>
+
+        <select id="mapFilterSelect" class="select-input" aria-label="Filter by map">
+          <option value="all">All 17 Maps</option>
+        </select>
+
+        <div class="cat-pills" id="kindPills">
+          <button class="cat-pill active" data-kind="all">All</button>
+          <button class="cat-pill" data-kind="root">Roots</button>
+          <button class="cat-pill" data-kind="prefix">Prefixes</button>
+        </div>
+
+        <div class="cat-pills" id="alphaPills">
+          <button class="cat-pill active" data-alpha="all">A–Z</button>
+          <button class="cat-pill" data-alpha="A-C">A–C</button>
+          <button class="cat-pill" data-alpha="D-F">D–F</button>
+          <button class="cat-pill" data-alpha="G-L">G–L</button>
+          <button class="cat-pill" data-alpha="M-P">M–P</button>
+          <button class="cat-pill" data-alpha="R-V">R–V</button>
+        </div>
+
+        <button class="btn-chip" id="onlyStarredBtn" data-active="false">★ Starred</button>
+        <button class="btn-chip" id="onlyUnmasteredBtn" data-active="false">Hide Mastered</button>
+      </div>
+
+      <div class="results-meta" id="resultsMeta">Showing 155 roots &amp; prefixes</div>
+      <div class="directory-grid" id="directoryGrid"></div>
+    </section>
+
+    <!-- MODE 3: FLASHCARDS -->
+    <section id="view-flashcards" class="view">
+      <div class="controls-bar compact">
+        <select id="fcMapFilter" class="select-input" aria-label="Flashcard map filter">
+          <option value="all">All Maps (155)</option>
+        </select>
+        <button class="btn-chip" id="fcOnlyUnmastered" data-active="false">Unmastered Only</button>
+        <button class="btn btn-outline btn-sm" id="fcShuffleBtn">🔀 Shuffle Deck</button>
+        <div class="fc-counter" id="fcCounter">1 / 155</div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-face fc-front">
+            <div class="fc-top-badges">
+              <span class="badge-kind" id="fcKindBadge">ROOT</span>
+              <span class="badge-map" id="fcMapBadge">Map 01</span>
+            </div>
+            <div class="fc-img-wrap">
+              <img id="fcImg" src="" alt="" />
+            </div>
+            <div class="fc-front-title" id="fcRootTitle">SPECT / SPEC</div>
+            <div class="fc-ipa-row">
+              <span class="ipa-pill" id="fcRootIpa">/spɛkt/</span>
+              <button class="speak-btn" id="fcSpeakRootBtn" title="Pronounce example">🔊</button>
+            </div>
+            <div class="fc-flip-hint">Click card or press Space to reveal meanings &amp; examples ↻</div>
+          </div>
+
+          <div class="fc-face fc-back">
+            <div class="fc-back-header">
+              <div>
+                <h2 class="fc-back-root" id="fcBackRoot">SPECT / SPEC</h2>
+                <div class="fc-back-ipa" id="fcBackIpa">/spɛkt/</div>
+              </div>
+              <span class="fc-back-en" id="fcMeaningEn">to look, see</span>
+            </div>
+            <div class="fc-meaning-zh" id="fcMeaningZh">看、觀察</div>
+
+            <div class="fc-examples-list" id="fcExamplesList"></div>
+
+            <div class="fc-featured-sentence" id="fcFeaturedSentence"></div>
+
+            <div class="fc-back-actions">
+              <button class="btn btn-outline btn-sm" id="fcOpenDetailBtn">📖 All Examples</button>
+              <button class="btn btn-primary btn-sm" id="fcMarkMasteredBtn">✓ Mark Mastered (M)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav-controls">
+        <button class="btn btn-outline" id="fcPrevBtn">← Previous (←)</button>
+        <button class="btn btn-teal" id="fcFlipBtn">↻ Flip Card (Space)</button>
+        <button class="btn btn-outline" id="fcNextBtn">Next (→) →</button>
+      </div>
+    </section>
+
+    <!-- MODE 4: QUIZ -->
+    <section id="view-quiz" class="view">
+      <div class="controls-bar compact">
+        <select id="quizMapFilter" class="select-input" aria-label="Quiz map scope">
+          <option value="all">All Maps (155)</option>
+        </select>
+        <div class="cat-pills" id="quizTypePills">
+          <button class="cat-pill active" data-qtype="root2meaning">Root → Meaning</button>
+          <button class="cat-pill" data-qtype="word2root">Example Word → Root</button>
+        </div>
+        <div class="quiz-stats-bar">
+          <span class="quiz-stat">Score: <strong id="quizScore">0</strong> / <strong id="quizTotal">0</strong></span>
+          <span class="quiz-stat streak">🔥 Streak: <strong id="quizStreak">0</strong></span>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-prompt-area" id="quizPromptArea"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback hidden" id="quizFeedback"></div>
+        <div class="quiz-next-wrap hidden" id="quizNextWrap">
+          <button class="btn btn-primary" id="quizNextBtn">Next Question →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ROOT DETAIL MODAL -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalRootTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div class="modal-body">
+        <div class="modal-left">
+          <div class="modal-art-frame">
+            <img id="modalCardImg" src="" alt="" />
+          </div>
+          <div class="modal-art-switcher hidden" id="modalArtSwitcher"></div>
+          <div class="modal-map-tags" id="modalMapTags"></div>
+          <div class="modal-actions-row">
+            <button class="btn btn-outline btn-sm" id="modalStarBtn">☆ Star</button>
+            <button class="btn btn-primary btn-sm" id="modalMasterBtn">✓ Mark Mastered</button>
+          </div>
+          <div class="modal-prev-next">
+            <button class="btn btn-outline btn-sm" id="modalPrevBtn">← Prev</button>
+            <button class="btn btn-outline btn-sm" id="modalNextBtn">Next →</button>
+          </div>
+        </div>
+
+        <div class="modal-right">
+          <div class="modal-header-block">
+            <div class="modal-title-row">
+              <span class="badge-kind" id="modalKindBadge">ROOT</span>
+              <h2 id="modalRootTitle">SPECT / SPEC</h2>
+              <span class="ipa-pill lg" id="modalRootIpa">/spɛkt/</span>
+            </div>
+            <div class="modal-meaning-row">
+              <span class="modal-meaning-en" id="modalMeaningEn">to look, see</span>
+              <span class="modal-meaning-zh" id="modalMeaningZh">看、觀察</span>
+            </div>
+          </div>
+
+          <div class="modal-examples-header">
+            <h3>Example Words &amp; Sentences (<span id="modalWordCount">10</span>)</h3>
+            <span class="modal-examples-tip">Click 🔊 to hear word or full sentence</span>
+          </div>
+          <div class="modal-words-list" id="modalWordsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/roots-map-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
